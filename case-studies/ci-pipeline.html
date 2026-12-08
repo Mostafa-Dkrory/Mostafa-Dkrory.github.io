@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>CI/CD test pipeline · Mostafa Dkrory</title>
+<meta name="description" content="Case study: an end-to-end CI/CD pipeline for automated test suites, with health checks that cut the pipeline failure rate by 20%.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" translate="no" href="../index.html">~/mostafa-dkrory</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../index.html#case-studies">./case-studies</a>
+      <a href="../index.html#projects">./projects</a>
+      <a href="../index.html#experience">./experience</a>
+      <a href="../index.html#contact">./contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="../index.html#case-studies"><span aria-hidden="true">←</span> cd ../case-studies</a>
+    <p class="prompt"><b>case study</b> · Rabbit Mart · e-commerce</p>
+    <h1>End-to-end CI/CD test pipeline</h1>
+    <p class="lede">I established the pipeline that runs our automated test suites, kept it healthy, and added health checks that catch failures early.</p>
+    <div class="figs">
+      <div class="tile"><b>−20%</b><span>pipeline failure rate</span></div>
+      <div class="tile"><b>on demand</b><span>runs for each environment</span></div>
+      <div class="tile"><b>scheduled</b><span>regression runs</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="border-bottom:0">
+  <div class="wrap cs">
+    <div class="prose">
+      <h2>The problem</h2>
+      <p>Pipeline runs were failing for reasons that weren’t product bugs: assertions left over after an API changed, scenarios with no matching test data, session headers that went stale between calls, and responses with missing fields. A failed run didn’t reliably point to a real bug.</p>
+
+      <h2>What I did</h2>
+      <ul>
+        <li><b>Designed and maintained the CI workflows</b> that run the API test suites, on demand for each environment and on a schedule.</li>
+        <li><b>Added pipeline health checks</b> for early failure detection and better stability.</li>
+        <li><b>Fixed the root causes of false failures</b> with targeted changes: updated stale assertions, skipped scenarios when their test data doesn’t exist, rebuilt session headers on each call, and made checks safe for missing fields.</li>
+        <li><b>Improved reporting:</b> reports are published for every run, skipped tests are tracked next to passes and failures, an automation trends dashboard shows results over time, and a monthly automation report is posted to the QA team in Slack.</li>
+      </ul>
+
+      <h2>Result</h2>
+      <p>The pipeline failure rate dropped by <b>20%</b>, and test runs became more reliable.</p>
+
+      <h2>Tools</h2>
+      <ul class="tags"><li>GitHub Actions</li><li>Maven</li><li>Cucumber reports</li><li>Slack notifications</li></ul>
+    </div>
+
+    <aside class="aside">
+      <h2>how it fits together</h2>
+      <ol class="pipe">
+        <li><b>Trigger</b><span>On demand for a chosen environment, or on a schedule</span></li>
+        <li><b>Health checks</b><span>Detect failures early</span></li>
+        <li><b>Test suites</b><span>API suites run for each app</span></li>
+        <li><b>Reports</b><span>Published for every run</span></li>
+        <li><b>Notify</b><span>Results posted to the team in Slack</span></li>
+      </ol>
+      <p class="note">A general view. Internal systems and dashboards are not shown.</p>
+    </aside>
+  </div>
+</section>
+
+<section style="border-top:1px solid var(--line); border-bottom:0; padding-top:28px; padding-bottom:28px">
+  <div class="wrap pager">
+    <a href="load-testing.html"><span aria-hidden="true">←</span> previous: load testing</a>
+    <a href="ai-chatbot-testing.html">next: testing an AI chatbot <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Mostafa Dkrory</span><a href="../index.html#contact">contact <span aria-hidden="true">→</span></a></div>
+</footer>
+
+</body>
+</html>

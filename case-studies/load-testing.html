@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>Load testing across 4 squads · Mostafa Dkrory</title>
+<meta name="description" content="Case study: performance and load testing with Apache JMeter across 4 squads at an e-commerce platform. 35% faster average response time, 68% higher peak throughput.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" translate="no" href="../index.html">~/mostafa-dkrory</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../index.html#case-studies">./case-studies</a>
+      <a href="../index.html#projects">./projects</a>
+      <a href="../index.html#experience">./experience</a>
+      <a href="../index.html#contact">./contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="../index.html#case-studies"><span aria-hidden="true">←</span> cd ../case-studies</a>
+    <p class="prompt"><b>case study</b> · Rabbit Mart · e-commerce</p>
+    <h1>Load testing across 4 squads</h1>
+    <p class="lede">I led performance and load testing for four product squads with Apache JMeter. The clearest example is the warehouse order-picking journey, where one week of testing and fixes raised peak throughput by 68%.</p>
+    <div class="figs">
+      <div class="tile"><b>+68%</b><span>peak throughput</span></div>
+      <div class="tile"><b>−35%</b><span>average response time</span></div>
+      <div class="tile"><b>−73%</b><span>response time on the slowest step</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="border-bottom:0">
+  <div class="wrap cs">
+    <div class="prose">
+      <h2>The problem</h2>
+      <p>Screens slowed down at peak hours and during flash sales, exactly when traffic matters most. The squads needed to know where their services stopped scaling, and why.</p>
+
+      <h2>What I did</h2>
+      <ul>
+        <li><b>Led load testing</b> for the services of four product squads with Apache JMeter.</li>
+        <li><b>Tested the warehouse order-picking journey end to end:</b> all nine of its API steps, at 1 and at 10 concurrent users, measuring response time and throughput for each step.</li>
+        <li><b>Traced the slow steps to their causes</b> and worked with the developers on the fixes.</li>
+        <li><b>Re-ran the same tests after the fixes</b> and reported the before-and-after numbers for every step.</li>
+      </ul>
+
+      <h2>The bottleneck</h2>
+      <p>The main causes were in the database queries. The worst step loaded order details through one query with more than a dozen unneeded joins. Replacing it with a single lean query and doing the rest of the work in memory made that step <b>73% faster</b>, with <b>3.6×</b> its previous throughput. Other steps had the same pattern on a smaller scale: unneeded joins, the same order fetched twice, and a missing index.</p>
+
+      <h2>Result</h2>
+      <p>Across the whole picking journey at 10 concurrent users, peak throughput rose <b>68%</b> and average response time fell <b>35%</b>. That is about two-thirds more orders picked per hour with the same load.</p>
+
+      <h2>Tools</h2>
+      <ul class="tags"><li>Apache JMeter</li><li>Load testing</li><li>Bottleneck analysis</li><li>SQL</li><li>ISTQB Performance Testing</li></ul>
+    </div>
+
+    <aside class="aside">
+      <h2>how it fits together</h2>
+      <ol class="pipe">
+        <li><b>Test plan</b><span>Every API step of a real user journey, in JMeter</span></li>
+        <li><b>Load runs</b><span>At 1 and 10 concurrent users</span></li>
+        <li><b>Measure each step</b><span>Response time and throughput, before any change</span></li>
+        <li><b>Find bottlenecks</b><span>Unneeded joins, repeated queries, a missing index</span></li>
+        <li><b>Fix and re-measure</b><span>With the developers, same tests, same load</span></li>
+      </ol>
+      <p class="note">A general view. Internal systems and dashboards are not shown.</p>
+    </aside>
+  </div>
+</section>
+
+<section style="border-top:1px solid var(--line); border-bottom:0; padding-top:28px; padding-bottom:28px">
+  <div class="wrap pager">
+    <a href="api-framework.html"><span aria-hidden="true">←</span> previous: API automation framework</a>
+    <a href="ci-pipeline.html">next: CI/CD test pipeline <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Mostafa Dkrory</span><a href="../index.html#contact">contact <span aria-hidden="true">→</span></a></div>
+</footer>
+
+</body>
+</html>

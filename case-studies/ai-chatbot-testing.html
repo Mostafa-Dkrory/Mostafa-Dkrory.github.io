@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>Testing an AI support chatbot · Mostafa Dkrory</title>
+<meta name="description" content="Case study: a conversation-testing tool for a customer-support AI assistant, with deterministic code checks and an LLM-as-judge layer, and failures grouped by root cause.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" translate="no" href="../index.html">~/mostafa-dkrory</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../index.html#case-studies">./case-studies</a>
+      <a href="../index.html#projects">./projects</a>
+      <a href="../index.html#experience">./experience</a>
+      <a href="../index.html#contact">./contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="../index.html#case-studies"><span aria-hidden="true">←</span> cd ../case-studies</a>
+    <p class="prompt"><b>case study</b> · Rabbit Mart · AI support assistant</p>
+    <h1>Testing an AI support chatbot</h1>
+    <p class="lede">I designed and built a tool that tests the customer-support AI assistant through real multi-turn conversations. Code checks everything code can check, and an LLM judge grades the rest against a written rubric.</p>
+    <div class="figs">
+      <div class="tile"><b>code + LLM</b><span>two layers of grading</span></div>
+      <div class="tile"><b>multi-turn</b><span>conversations through the API</span></div>
+      <div class="tile"><b>root cause</b><span>failures grouped for developers</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="border-bottom:0">
+  <div class="wrap cs">
+    <div class="prose">
+      <h2>The problem</h2>
+      <p>Testing a chatbot by hand is slow and hard to repeat: every conversation has to be typed again after each change. And much of what makes a reply good, like pushing back when it should or answering in the right language, can’t be checked with a simple assertion.</p>
+
+      <h2>What I built</h2>
+      <ul>
+        <li><b>A conversation runner</b> in Python that sends multi-turn conversations straight to the assistant’s API, one at a time, with pacing and cooldowns so the test environment isn’t overloaded.</li>
+        <li><b>Hard checks in code</b> on every reply: the right buttons, deep links with the right parameters, whether the chat was handed to a human agent, and response time.</li>
+        <li><b>An LLM-as-judge layer</b> for what code can’t assert: real pushback, the right language, a confirmed ticket, the correct intent, and no data leaks. The judge grades against a written rubric.</li>
+        <li><b>Reports</b> that merge every verdict into a spreadsheet and an HTML failure report, which groups each failed conversation by root cause.</li>
+      </ul>
+
+      <h2>Built to grow</h2>
+      <ul>
+        <li><b>New cases are data, not code.</b> Test cases, intents and rubric rules are YAML or Markdown edits.</li>
+        <li><b>Every run is self-contained.</b> It records the requests, raw replies, expectations and rubric version, so an old run can be read correctly later.</li>
+        <li><b>Failures stay small.</b> A broken case is flagged and skipped instead of stopping the run, and runs can be resumed.</li>
+        <li><b>The judge is swappable.</b> In this first version, an LLM grades exported judge files in a chat session. The verdict file format is the contract, so an automated judge can replace that step without a redesign.</li>
+      </ul>
+
+      <h2>Result</h2>
+      <p>The first full run graded <b>350+ conversations</b> in one go and sorted every failure by root cause, severity and owner. It surfaced real bot issues such as missing hand-offs to a human agent, wrong routing, and replies that didn’t match the customer’s problem. It also kept test-setup problems in their own group, so developers saw only genuine bot bugs.</p>
+
+      <h2>Tools</h2>
+      <ul class="tags"><li>Python</li><li>pytest</li><li>YAML</li><li>LLM-as-judge</li><li>API testing</li></ul>
+    </div>
+
+    <aside class="aside">
+      <h2>how it fits together</h2>
+      <ol class="pipe">
+        <li><b>Test cases</b><span>Conversations and expected behaviour, written in YAML</span></li>
+        <li><b>Runner</b><span>Sends each conversation to the assistant’s API</span></li>
+        <li><b>Grade every reply</b>
+          <div class="lanes">
+            <div><b>Code checks</b>buttons, links, hand-off, response time</div>
+            <div><b>LLM judge</b>pushback, language, intent, no leaks</div>
+          </div>
+        </li>
+        <li><b>Merge</b><span>Both verdicts combined for each conversation</span></li>
+        <li><b>Report</b><span>Spreadsheet, plus failures grouped by root cause</span></li>
+      </ol>
+      <p class="note">A general view. Internal systems, endpoints and data are not shown.</p>
+    </aside>
+  </div>
+</section>
+
+<section style="border-top:1px solid var(--line); border-bottom:0; padding-top:28px; padding-bottom:28px">
+  <div class="wrap pager">
+    <a href="ci-pipeline.html"><span aria-hidden="true">←</span> previous: CI/CD test pipeline</a>
+    <a href="../index.html#contact">get in touch <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Mostafa Dkrory</span><a href="../index.html#contact">contact <span aria-hidden="true">→</span></a></div>
+</footer>
+
+</body>
+</html>

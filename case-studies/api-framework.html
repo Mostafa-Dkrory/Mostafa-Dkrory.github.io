@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>API automation framework · Mostafa Dkrory</title>
+<meta name="description" content="Case study: 400+ automated API test cases and parallel execution that cut suite run time by more than 50%, built on Java, REST Assured, Cucumber and TestNG.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" translate="no" href="../index.html">~/mostafa-dkrory</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../index.html#case-studies">./case-studies</a>
+      <a href="../index.html#projects">./projects</a>
+      <a href="../index.html#experience">./experience</a>
+      <a href="../index.html#contact">./contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="../index.html#case-studies"><span aria-hidden="true">←</span> cd ../case-studies</a>
+    <p class="prompt"><b>case study</b> · Rabbit Mart · e-commerce</p>
+    <h1>API automation framework</h1>
+    <p class="lede">I extended and maintained the API test framework behind the platform’s microservices. I automated 400+ test cases and made the suites run in parallel, so they now finish in less than half the time.</p>
+
+    <h2 class="sr-only">Key achievements</h2>
+    <div class="wins">
+      <article class="win lead">
+        <b>−50%+</b>
+        <h3>Cut suite execution time by more than half</h3>
+        <p>Made the framework safe to run in parallel and split the longest suites across parallel threads.</p>
+      </article>
+      <article class="win lead">
+        <b>400+</b>
+        <h3>Automated 400+ API test cases</h3>
+        <p>Readable Cucumber scenarios with Java and REST Assured steps, prioritised by risk across functional, integration, regression and end-to-end tests.</p>
+      </article>
+      <article class="win">
+        <b>900+ <span aria-hidden="true">→</span><span class="sr-only"> to </span> 1</b>
+        <h3>One login for 900+ scenarios</h3>
+        <p>A shared token store gives every thread one login per set of credentials, instead of a login per scenario. Another module went from 133 logins to 3.</p>
+      </article>
+      <article class="win">
+        <b>600+</b>
+        <h3>Hand-written auth lines replaced</h3>
+        <p>Moved the auth header out of hundreds of step definitions and into each app’s request builders, about ten methods per app.</p>
+      </article>
+    </div>
+    <p class="fine">Login and token figures are from test runs.</p>
+  </div>
+</section>
+
+<section style="border-bottom:0">
+  <div class="wrap cs">
+    <div class="prose">
+      <h2>The challenge</h2>
+      <p>The framework already existed when I joined in April 2025. Coverage needed to grow and the longest suites were slow. Running them in parallel was blocked by shared state: test data sat in static fields that threads overwrote, and because the identity provider allows one active session per user, each new login revoked the token another thread was still using. Parallel runs failed mid-scenario with 401 errors.</p>
+
+      <h2>How I solved it</h2>
+      <ul>
+        <li><b>A shared, credential-scoped token store</b> with one lock per credential: ten threads asking at once cause a single login, and unrelated logins never wait for each other.</li>
+        <li><b>Exact token eviction</b>, so a late error can’t throw away a fresh token. In one run, 124 rejected-token errors removed the shared token zero times. A deliberately bad token in a negative test stays inside its own scenario.</li>
+        <li><b>Thread safety across the framework:</b> per-scenario state with one central cleanup, a database connection per thread, global HTTP timeouts, a report per runner, and the thread name on every log line.</li>
+        <li><b>Unit tests for the token store</b> at 10, 50 and 100 concurrent callers, plus login failure, recovery and the late-error race.</li>
+      </ul>
+
+      <h2>Ten threads, one login</h2>
+      <div class="ba">
+        <div class="bad">
+          <h3>before</h3>
+          <ol>
+            <li>Thread 1 logs in and gets token A.</li>
+            <li>Thread 2 logs in and gets token B. The server kills A.</li>
+            <li>Thread 3 logs in and gets token C. The server kills B.</li>
+            <li>Threads 1 and 2 fail with 401 in the middle of a scenario.</li>
+          </ol>
+        </div>
+        <div class="good">
+          <h3>after</h3>
+          <ol>
+            <li>Thread 1 takes the credential’s lock and logs in: token A.</li>
+            <li>Threads 2 and 3 wait, then reuse token A.</li>
+            <li>Nothing is revoked.</li>
+            <li>The next scenario reuses A with no lock and no network call.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h2>Skills this shows</h2>
+      <ul class="tags"><li>Test automation architecture</li><li>Parallel execution</li><li>Concurrency and thread safety</li><li>API testing</li><li>BDD with Cucumber</li><li>Java</li><li>REST Assured</li><li>TestNG</li><li>Maven</li><li>CI/CD</li></ul>
+    </div>
+
+    <aside class="aside">
+      <h2>how it fits together</h2>
+      <ol class="pipe">
+        <li><b>Scenarios</b><span>Readable Gherkin feature files, run on parallel threads</span></li>
+        <li><b>Step definitions</b><span>Java, with no auth headers of their own</span></li>
+        <li><b>Request builders</b><span>Attach the token for the scenario’s active credential</span></li>
+        <li><b>Shared token store</b><span>One login per credential, shared across threads</span></li>
+        <li><b>Services under test</b><span>The platform’s microservices</span></li>
+        <li><b>Reports</b><span>One per runner, from every CI run</span></li>
+      </ol>
+      <p class="note">A general view. Internal code and service names are not shown.</p>
+    </aside>
+  </div>
+</section>
+
+<section style="border-top:1px solid var(--line); border-bottom:0; padding-top:28px; padding-bottom:28px">
+  <div class="wrap pager">
+    <a href="../index.html#case-studies"><span aria-hidden="true">←</span> all case studies</a>
+    <a href="load-testing.html">next: load testing <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Mostafa Dkrory</span><a href="../index.html#contact">contact <span aria-hidden="true">→</span></a></div>
+</footer>
+
+</body>
+</html>
