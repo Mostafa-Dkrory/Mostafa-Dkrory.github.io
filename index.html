@@ -43,14 +43,14 @@
       </div>
     </div>
 
-    <div class="run" role="img" aria-label="Career results: average response time 35 percent faster, peak throughput 68 percent higher, more than 400 automated API tests, suite execution time more than 60 percent shorter, pipeline failure rate 20 percent lower.">
+    <div class="run" role="img" aria-label="Career results: test execution time more than 60 percent shorter, more than 400 automated API tests, peak throughput 68 percent higher, average response time 35 percent faster, CI pipeline failure rate 20 percent lower.">
       <div class="run-head"><span>career.results</span><span class="badge">PASSED</span></div>
       <ul>
-        <li><span class="ok"><span aria-hidden="true">✓</span></span><span>avg response time</span><span class="val">−35%</span></li>
-        <li><span class="ok"><span aria-hidden="true">✓</span></span><span>peak throughput</span><span class="val">+68%</span></li>
+        <li><span class="ok"><span aria-hidden="true">✓</span></span><span>test execution time</span><span class="val">−60%+</span></li>
         <li><span class="ok"><span aria-hidden="true">✓</span></span><span>automated API tests</span><span class="val">400+</span></li>
-        <li><span class="ok"><span aria-hidden="true">✓</span></span><span>suite execution time</span><span class="val">−60%+</span></li>
-        <li><span class="ok"><span aria-hidden="true">✓</span></span><span>pipeline failure rate</span><span class="val">−20%</span></li>
+        <li><span class="ok"><span aria-hidden="true">✓</span></span><span>peak throughput</span><span class="val">+68%</span></li>
+        <li><span class="ok"><span aria-hidden="true">✓</span></span><span>average response time</span><span class="val">−35%</span></li>
+        <li><span class="ok"><span aria-hidden="true">✓</span></span><span>CI pipeline failure rate</span><span class="val">−20%</span></li>
       </ul>
       <div class="run-foot">5 passed · 0 failed · results from Rabbit Mart</div>
     </div>
@@ -141,7 +141,8 @@
           <li>Re-architected the framework for <b>parallel execution</b> (thread-safe test state across all modules and a shared login-token store), cutting test execution time by more than 60%.</li>
           <li>Extended and maintained the <b>API automation framework</b> (Java, REST Assured, Cucumber, TestNG) to 400+ automated test cases, adding a shared config module, centralised logging and one-place dependency versions across 8 modules.</li>
           <li>Stabilised <b>flaky suites</b> through root-cause analysis, async polling and test-data isolation, cutting a core domain’s CI failure rate from 20% to 0%.</li>
-          <li>Built <b>AI testing tools</b>: a Cursor agent that turns Jira stories and QMetry test cases into a test-design review and framework-compliant automation, and a conversation-testing tool for the customer-support AI assistant.</li>
+          <li>Built an <b>AI test-automation agent</b> (Cursor) that turns Jira stories and QMetry test cases into a test-design review, then generates framework-compliant automation once approved.</li>
+          <li>Designed and built a <b>conversation-testing tool</b> for the customer-support AI assistant.</li>
         </ul>
       </div>
       <div class="job">
